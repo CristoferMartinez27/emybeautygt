@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root {
+  --pink: #ec4899;       /* Rosa principal */
+  --pink-dark: #db2777;  /* Hover */
+  --gray-dark: #1f2937;  /* Texto principal */
+  --gray: #4b5563;       /* Texto secundario */
+  --gray-light: #f3f4f6; /* Fondo gris claro */
+}
+
+/* Reset básico */
+body {
+  @apply bg-white text-[var(--gray-dark)];
+}
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium transition;
+}
+.btn-primary {
+  @apply bg-[var(--pink)] text-white hover:bg-[var(--pink-dark)];
+}
+.badge {
+  @apply inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium transition;
+}
+.card {
+  @apply rounded-2xl border border-gray-200 shadow-sm bg-white hover:shadow-md transition;
+}
+.container-responsive {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+

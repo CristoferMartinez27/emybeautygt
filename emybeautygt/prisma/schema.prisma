@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+}
+
+enum ShippingType {
+  DEPOSITO
+  CONTRAENTREGA
+}
+
+enum ShippingProvider {
+  FORZA
+  CARGO_EXPRESS
+}
+
+enum OrderStatus {
+  PENDIENTE
+  CONFIRMADO
+  EN_CAMINO
+  ENTREGADO
+  CANCELADO
+}
+
+model User {
+  id           Int      @id @default(autoincrement()) @map("id")
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(ADMIN)
+  createdAt    DateTime @default(now())
+  @@map("user")
+}
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  name      String
+  slug      String    @unique
+  products  Product[]
+  createdAt DateTime  @default(now())
+  @@map("category")
+}
+
+model Product {
+  id           Int        @id @default(autoincrement())
+  name         String
+  slug         String     @unique
+  shortName    String
+  description  String?
+  priceCents   Int
+  stock        Int        @default(0)
+  isActive     Boolean    @default(true)
+  categoryId   Int
+  category     Category   @relation(fields: [categoryId], references: [id])
+  images       Image[]
+  orderItems   OrderItem[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  @@map("product")
+}
+
+model Image {
+  id        Int     @id @default(autoincrement())
+  url       String
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+  @@map("image")
+}
+
+model Order {
+  id               Int              @id @default(autoincrement())
+  code             String           @unique
+  customerName     String
+  whatsapp         String
+  address          String
+  department       String?
+  shippingType     ShippingType
+  shippingProvider ShippingProvider
+  subtotalCents    Int
+  shippingCents    Int
+  feeCents         Int              @default(0)
+  totalCents       Int
+  status           OrderStatus      @default(PENDIENTE)
+  items            OrderItem[]
+  createdAt        DateTime         @default(now())
+  @@map("pedido")
+}
+
+model OrderItem {
+  id              Int     @id @default(autoincrement())
+  orderId         Int
+  productId       Int
+  quantity        Int
+  unitPriceCents  Int
+  lineTotalCents  Int
+  order           Order   @relation(fields: [orderId], references: [id])
+  product         Product @relation(fields: [productId], references: [id])
+  @@map("pedido_item")
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String?
+  whatsapp  String?
+  content   String
+  createdAt DateTime  @default(now())
+  @@map("mensaje_contacto")
+}
